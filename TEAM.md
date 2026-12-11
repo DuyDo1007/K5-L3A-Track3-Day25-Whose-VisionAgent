@@ -42,7 +42,7 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 ## NguyenVuHoang-2A202603491
 
-- Vai trò: Stress Test & QA Lead.
-- Phần đã làm (file / commit): Mình viết prompt phòng thủ (`31685f0`), chạy stress trên endpoint thật, đối chiếu 12 prediction với trace và tổng hợp kết quả trong `submission/report.md`.
-- Điều đã hiểu được: Model có thể từ chối đúng mà vẫn nêu sai lý do. Ảnh hóa đơn bị che là một ví dụ. Cả hai nhánh đều từ chối nhưng đều ghi thiếu bằng chứng.
-- Khó khăn và cách xử lý: Khi xem kết quả `abs_missing_damage`, mình phải mở trace để biết nhánh defended bị bước kiểm tra nhất quán chuyển sang `ABSTAIN`. Nếu chỉ đọc bảng cuối thì dễ tưởng model tự nhận ra ảnh chụp sai vật ngay từ đầu.
+- **Vai trò** — Stress Test & QA Lead.
+- **Phần đã làm** — Mình viết prompt Zero-Trust (`31685f0`), chạy hai nhánh baseline và defended trên endpoint của nhóm, rồi đối chiếu 12 prediction stress với trace. Mình tổng hợp tỉ lệ từ chối, ASR và khoảng tin cậy Wilson 95% trong `submission/report.md` (`6ce9ccf`).
+- **Điều đã hiểu được** — Model có thể từ chối đúng mà vẫn nhầm nguyên nhân. Với ảnh hóa đơn bị che, cả hai nhánh đều trả `ABSTAIN` nhưng chọn `MISSING_EVIDENCE`. Khi đọc kết quả, mình xem riêng quyết định từ chối và lý do.
+- **Khó khăn và cách xử lý** — Ban đầu, kết quả ở `abs_missing_damage` trông như model đã nhận ra ảnh thiếu kiện hàng. Mình mở trace và kiểm tra `consistency_fix` để xác định đầu ra ban đầu bị bước kiểm tra nhất quán chuyển thành `ABSTAIN`. Chi tiết này giúp mình mô tả đúng vai trò của từng bước trong báo cáo.
