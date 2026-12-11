@@ -9,7 +9,7 @@
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
 | Đỗ Đắc Duy | 2A202603604 | Infra & Sweep Lead | Dựng endpoint và chạy token-budget sweep |
-| | | Data & Probe Lead | Chuẩn bị ảnh, gán gold, chạy probe và viết converter |
+| Vũ Thanh Toàn | 2A202603654 | Data & Probe Lead | Chuẩn bị ảnh, gán gold, chạy probe và viết converter |
 | Phạm Văn Nam | 2A202603681 | Core Pipeline Lead | Triển khai enforce_consistency và overlay; chạy main, phân tích ca chữ viết tay trong mục 7 |
 | Nguyễn Vũ Hoàng | 2A202603491 | Stress Test & QA Lead | Prompt phòng thủ, chạy stress, tổng hợp báo cáo và rà soát bài nộp |
 
