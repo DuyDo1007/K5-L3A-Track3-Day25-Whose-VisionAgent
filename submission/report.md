@@ -14,7 +14,7 @@
 |---|---|---|---|
 | TODO | TODO | Infra & Sweep Lead | TODO |
 | TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
+| Phạm Văn Nam | 2A202603681 | Core Pipeline Lead | Triển khai enforce_consistency và overlay; chạy main, phân tích ca chữ viết tay trong mục 7 |
 | Nguyễn Vũ Hoàng | 2A202603491 | Stress Test & QA Lead | Prompt phòng thủ, chạy stress, tổng hợp báo cáo và rà soát bài nộp |
 
 ## 1. Dataset (BYOD)
