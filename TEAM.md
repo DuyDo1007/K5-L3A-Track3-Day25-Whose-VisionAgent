@@ -33,6 +33,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
 
+## DoDacDuy-2A202603604
+
+- Vai trò: Infra & Sweep Lead.
+- Phần đã làm (file / commit): Mình dựng và giữ endpoint `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4 qua ngrok để cả nhóm gọi chung, kiểm tra kết nối qua `run_lab.py ping`; hoàn thiện `find_sweet_spot` trong `src/lab25/sweep.py`; chạy `probe` xác định quy ước `norm1000` và `xyxy`, điền `submission/converter.py` rồi chạy lại `probe` (`submission/convention_probe.json`) và chạy Bước 4 `sweep` sinh `submission/token_sweep.csv` cùng các trace đầu tiên trong `submission/raw_traces.jsonl` (commit `936ca3a`).
+- Điều đã hiểu được: `max_pixels` quyết định số `visual_tokens`, độ trễ và đỉnh VRAM tại server Colab; trên `sweep_damage`, cả 4 mức đều giữ được box (`IoU >= 0.5`) nên sweet spot là `100352` (`88` visual tokens, `IoU = 0.7651`), trong khi mức mặc định `401408` của `main`/`stress` đạt `IoU = 0.8816`. Mọi lệnh gọi model của nhóm cũng phải chạy tuần tự để giữ nguyên chuỗi `prev_hash`/`hash` trong `submission/raw_traces.jsonl`.
+- Khó khăn và cách xử lý: Đầu vào của `find_sweet_spot` có thể là `bool`/`int` khi chạy trực tiếp hoặc chuỗi (`"True"`/`"False"`, `"802816"`) khi `run_lab.py report` đọc từ CSV, nên mình chuẩn hóa kiểu dữ liệu trong `src/lab25/sweep.py` và kiểm tra bằng `pytest tests/test_public.py -k test_find_sweet_spot`. Để tránh xung đột `raw_traces.jsonl`, mình giữ phiên Colab chạy xuyên suốt buổi và push ngay các trace sau khi xong `probe` và `sweep` để Nam và Hoàng pull về chạy tiếp `main` và `stress`.
+
 ## PhamVanNam-2A202603681
 
 - Vai trò: Core Pipeline Lead.
