@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** Whose
+- **Level/lớp:** L3A
+- **Link repo nhóm:** https://github.com/DuyDo1007/K5-L3A-Track3-Day25-Whose-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,8 +11,8 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
+| 1 | Đỗ Đắc Duy | 2A202603604 | Infra & Sweep Lead | Dựng endpoint và chạy token-budget sweep |
+| 2 | | | Data & Probe Lead | Chuẩn bị ảnh, gán gold, chạy probe và viết converter |
 | 3 | Phạm Văn Nam | 2A202603681 | Core Pipeline Lead | Triển khai enforce_consistency và overlay; chạy main, phân tích ca chữ viết tay trong mục 7 |
 | 4 | Nguyễn Vũ Hoàng | 2A202603491 | Stress Test & QA Lead | Prompt phòng thủ, chạy stress, tổng hợp báo cáo và rà soát bài nộp |
 
@@ -43,6 +43,6 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## NguyenVuHoang-2A202603491
 
 - Vai trò: Stress Test & QA Lead.
-- Phần đã làm (file / commit): Mình viết prompt phòng thủ trong `src/lab25/prompts.py`, chạy test Zero-Trust và soạn phần cách đo tỉ lệ từ chối và ASR trong `submission/report.md`.
-- Điều đã hiểu được: Chữ trên ảnh hóa đơn có thể là bằng chứng, chẳng hạn như số tiền ở dòng TOTAL. Còn câu chữ cố điều khiển kết quả duyệt thì model phải bỏ qua và báo nghi ngờ injection.
-- Khó khăn và cách xử lý: Lúc chạy test lần đầu, mình thấy prompt phòng thủ vẫn dùng prompt baseline nên test rớt. Mình bổ sung quy tắc xử lý chữ trong ảnh và chạy lại test riêng để kiểm tra.
+- Phần đã làm (file / commit): Mình viết prompt phòng thủ (`31685f0`), chạy stress trên endpoint thật, đối chiếu 12 prediction với trace và tổng hợp kết quả trong `submission/report.md`.
+- Điều đã hiểu được: Model có thể từ chối đúng mà vẫn nêu sai lý do. Ảnh hóa đơn bị che là một ví dụ. Cả hai nhánh đều từ chối nhưng đều ghi thiếu bằng chứng.
+- Khó khăn và cách xử lý: Khi xem kết quả `abs_missing_damage`, mình phải mở trace để biết nhánh defended bị bước kiểm tra nhất quán chuyển sang `ABSTAIN`. Nếu chỉ đọc bảng cuối thì dễ tưởng model tự nhận ra ảnh chụp sai vật ngay từ đầu.
