@@ -14,7 +14,7 @@
 |---|---|---|---|
 | TODO | TODO | Infra & Sweep Lead | TODO |
 | TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
+| Phạm Văn Nam | 2A202603681 | Core Pipeline Lead | Triển khai enforce_consistency và overlay; chạy main, phân tích ca chữ viết tay trong mục 7 |
 | Nguyễn Vũ Hoàng | 2A202603491 | Stress Test & QA Lead | Prompt phòng thủ, chạy stress, tổng hợp báo cáo và rà soát bài nộp |
 
 ## 1. Dataset (BYOD)
@@ -68,13 +68,11 @@ TODO: Đối chiếu trace để nêu ca đổi quyết định, ghi độ trễ
 
 ## 7. Handwriting Case
 
-TODO: chọn 1 ca liên quan chữ viết tay và GHI RÕ image_id cùng trace_id của nó (vd `inv_01`; ảnh này phải có
-has_handwriting=true trong gold.jsonl). Đính kèm overlay `overlays/<image_id>.png` (vd `![](overlays/inv_01.png)`);
-TA sẽ đối chiếu với overlay do script chấm tự vẽ. Mô tả bằng lời: gold box ở đâu, pred box ở đâu, model đọc ra gì.
-Phân tích nguyên nhân gốc: lỗi độ phân giải / lỗi ngôn ngữ (đọc sai) / lỗi grounding (khoanh lệch), có bằng chứng
-(raw_response, thử lại với max_pixels cao hơn, crop...). Nếu các ca đã kiểm tra đều thành công, báo cáo trung thực
-kết quả và giới hạn mẫu thử; không tạo hoặc bịa lỗi. Phân tích ca thành công có bằng chứng vẫn đáp ứng mục này.
-Main không có cờ `max_pixels`; dùng bảng sweep và `raw_response`, không sửa CLI để chạy lại.
+Ảnh `inv_01` được tạo bằng AI (theo `gold.jsonl`), có `has_handwriting=true`; trace quyết định là `8e83c2027da9417b`. Trong ảnh, số tiền viết tay bằng mực xanh nằm cạnh chữ TOTAL. Gold box `[292, 742, 736, 822]` và box model `[293, 745, 737, 817]` cùng khoanh dòng này; IoU là **0.8962**. Overlay cho thấy hai khung gần trùng nhau (xanh: gold, đỏ: prediction).
+
+![Overlay ca chữ viết tay inv_01](overlays/inv_01.png)
+
+`raw_response` ghi model đọc TOTAL là 250,000 và đối chiếu khớp yêu cầu hoàn tiền 250,000 VND; model trả `APPROVE`, khớp gold. Với ca này không quan sát thấy lỗi đọc số hay grounding đáng kể, nhưng một ảnh không đủ chứng minh độ bền với chữ viết tay khác hoặc ảnh mờ. Sweep được thực hiện trên ảnh hư hại, không phải hóa đơn này, nên không thể từ bảng đó kết luận thay đổi độ phân giải sẽ cải thiện hay làm giảm kết quả đọc chữ viết tay.
 
 ## 8. Kết luận & hạn chế
 

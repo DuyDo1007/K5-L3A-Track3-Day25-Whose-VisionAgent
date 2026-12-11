@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | TODO | TODO | Infra & Sweep Lead | TODO |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
+| 3 | Phạm Văn Nam | 2A202603681 | Core Pipeline Lead | Triển khai enforce_consistency và overlay; chạy main, phân tích ca chữ viết tay trong mục 7 |
 | 4 | Nguyễn Vũ Hoàng | 2A202603491 | Stress Test & QA Lead | Prompt phòng thủ, chạy stress, tổng hợp báo cáo và rà soát bài nộp |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
@@ -32,6 +32,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit):
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
+
+## PhamVanNam-2A202603681
+
+- Vai trò: Core Pipeline Lead.
+- Phần đã làm (file / commit): Triển khai `enforce_consistency` trong `src/lab25/pipeline.py`, vẽ overlay trong `src/lab25/overlay.py` và bổ sung `tests/test_core_pipeline.py` (commit `ac35a18`); chạy main, lưu prediction, trace, overlay và phân tích ca chữ viết tay ở mục 7 của `submission/report.md` (commit `947d90f`).
+- Điều đã hiểu được: Quyết định APPROVE/REJECT cần box bằng chứng hợp lệ; ABSTAIN không giữ box. Overlay giúp đối chiếu box dự đoán với gold, còn IoU đo mức độ trùng nhau.
+- Khó khăn và cách xử lý: Box có thể không hợp lệ hoặc trở nên không hợp lệ sau khi làm tròn; pipeline kiểm tra lại và chuyển sang ABSTAIN với lý do MISSING_EVIDENCE. Ca chữ viết tay `inv_01` có IoU 0.8962 và quyết định đúng, nhưng một ảnh không đủ để kết luận model bền vững với các kiểu chữ hoặc ảnh mờ khác.
 
 ## NguyenVuHoang-2A202603491
 
