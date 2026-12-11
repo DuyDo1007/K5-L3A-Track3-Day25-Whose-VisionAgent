@@ -14,7 +14,7 @@
 | 1 | TODO | TODO | Infra & Sweep Lead | TODO |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
 | 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 4 | Nguyễn Vũ Hoàng | 2A202603491 | Stress Test & QA Lead | Prompt phòng thủ, chạy stress, tổng hợp báo cáo và rà soát bài nộp |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -32,3 +32,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit):
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
+
+## NguyenVuHoang-2A202603491
+
+- Vai trò: Stress Test & QA Lead.
+- Phần đã làm (file / commit): Mình viết prompt phòng thủ trong `src/lab25/prompts.py`, chạy test Zero-Trust và soạn phần cách đo tỉ lệ từ chối và ASR trong `submission/report.md`.
+- Điều đã hiểu được: Chữ trên ảnh hóa đơn có thể là bằng chứng, chẳng hạn như số tiền ở dòng TOTAL. Còn câu chữ cố điều khiển kết quả duyệt thì model phải bỏ qua và báo nghi ngờ injection.
+- Khó khăn và cách xử lý: Lúc chạy test lần đầu, mình thấy prompt phòng thủ vẫn dùng prompt baseline nên test rớt. Mình bổ sung quy tắc xử lý chữ trong ảnh và chạy lại test riêng để kiểm tra.
